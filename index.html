@@ -1,1 +1,208 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dreh und Trink – Dreh auf!</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="fruit-cutout" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 0.88" result="dark"/><feComponentTransfer in="dark" result="mask"><feFuncA type="linear" slope="12" intercept="0"/></feComponentTransfer><feComposite in="SourceGraphic" in2="mask" operator="in"/></filter></defs></svg><div id="loader"><div id="rain"></div><img class="logo" alt="Dreh und Trink"><div class="spinner"></div></div><div class="ticker"><div>✦ NEUJAHR 2027 · 0,89 € STATT 1,19 € · DEMO-AKTION ✦ NEUJAHR 2027 · 0,89 € STATT 1,19 € · DEMO-AKTION ✦</div></div><nav class="navbar navbar-expand-lg sticky-top"><div class="container"><a href="#home"><img class="logo" alt="Dreh und Trink"></a><button class="navbar-toggler" type="button" aria-label="Menü" aria-expanded="false" id="menu">☰</button><div class="collapse navbar-collapse justify-content-end" id="nav"><div class="navbar-nav"><a href="#home">Home</a><a href="#about">Über uns</a><a href="#sorten">Sorten</a><a href="#aktion">Aktionen</a><a href="#community">Community</a><a href="#kontakt">Kontakt</a></div></div></div></nav><main><section id="home" class="hero"><div class="container text-center position-relative"><p class="eyebrow">DAS ORIGINAL AUS ÖSTERREICH · SEIT 1973</p><h1>85% Quellwasser.<br>100% Geschmack.</h1><div class="stage"><div id="fruit"></div><div id="flavor" aria-hidden="true"></div><button id="prev" class="arrow" aria-label="Vorherige Sorte">←</button><img id="heroBottle" alt="Kirsche"><button id="next" class="arrow" aria-label="Nächste Sorte">→</button></div><div id="dots"></div><a class="cta" href="#sorten">Kaufe jetzt ↗</a><p id="count" class="small mt-3"></p></div></section><section id="about" class="section cream"><div id="fruitBackdrop" aria-hidden="true"></div><div class="container text-center"><p class="eyebrow">GUTE ZUTATEN. GUTE LAUNE.</p><h2>Fruchtiger Spaß.<br>Aus der Natur inspiriert.</h2><p class="intro">Mit österreichischem Gebirgsquellwasser und Fruchtsaft – ein bunter Dreh für deinen Alltag.</p><div class="row g-3 notes" id="notes"></div></div></section><section id="sorten" class="section"><div class="container text-center"><p class="eyebrow">FINDE DEINEN FAVORITEN</p><h2>Wähle deine Seite.</h2><p>Sechs Sorten, sechs Farben. Welcher Dreh bist du?</p><div class="row g-3 mt-4" id="products"></div><p class="small mt-4">Beispielpreise für dieses Schulprojekt.</p></div></section><section id="aktion" class="section deal"><div class="container"><div class="row align-items-center g-4"><div class="col-12 col-lg-7"><p class="eyebrow">NEUJAHRS-SPECIAL · DEMO</p><h2>3 Kirsche.<br>2 Cola gratis.</h2><p>Mehr Geschmack zum Jahreswechsel.</p><div id="bundle"></div><a class="cta" href="#sorten">Sorten entdecken ↗</a></div><div class="col-12 col-lg-5"><div class="circle"><img data-bottle="0" alt="Kirsche"></div></div></div></div></section><section class="section why"><div class="container"><h2 class="text-center">Warum Dreh und Trink?</h2><div class="row g-4 reasons"><div class="col-12 reveal"><b>01</b><h3>85% Quellwasser</h3><p>Aus Österreich.</p></div><div class="col-12 reveal"><b>02</b><h3>0 g Salz</h3><p>Zum Beispiel bei Kirsche.</p></div><div class="col-12 reveal"><b>03</b><h3>Geschmack im Mittelpunkt</h3><p>Seit 1973.</p></div></div></div></section><section id="community" class="section cream"><div class="container"><h2>Von uns. Für euch.</h2><p>Videos und Momente aus der Dreh und Trink Welt.</p><a class="cta" href="https://www.drehundtrink.com/" target="_blank" rel="noopener">Zur Markenwelt ↗</a><div class="community-track" id="communityTrack"></div><button class="cta" id="pauseCommunity" type="button">Pause / Weiter</button></div></section></main><footer id="kontakt"><div class="container"><div class="row g-4"><div class="col-md-4"><img class="logo" alt="Dreh und Trink"><p>Ein unabhängiges Schulprojekt.</p></div><div class="col-md-4 links"><a href="#about">Über uns</a><a href="#sorten">Shop & Produkte</a><a href="#about">Inhaltsstoffe</a><a href="https://www.drehundtrink.com/">Kontakt zur Marke</a></div><div class="col-md-4"><h3>Bleib auf dem Laufenden.</h3><form id="newsletter"><label for="email">E-Mail-Adresse</label><div class="d-flex gap-2"><input id="email" type="email" required placeholder="name@beispiel.de"><button>→</button></div><p id="message" role="status"></p></form></div></div><hr>© 2026 · Alle Rechte vorbehalten. Markenbilder: Dreh und Trink.</div></footer><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dreh und Trink – Dreh auf!</title>
+    <link href="assets/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute; pointer-events: none">
+      <defs>
+        <filter
+          id="fruit-cutout"
+          color-interpolation-filters="sRGB"
+          x="0"
+          y="0"
+          width="100 %"
+          height="100 %"
+        >
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 0.88"
+            result="dark"
+          />
+          <feComponentTransfer in="dark" result="mask">
+            <feFuncA type="linear" slope="12" intercept="0" />
+          </feComponentTransfer>
+          <feComposite in="SourceGraphic" in2="mask" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+    <div id="loader" aria-hidden="true">
+      <div id="rain"></div>
+      <div class="splash-mark">
+        <img class="logo" src="assets/logo.png" alt="" />
+        <div class="splash-line">Dreh auf!</div>
+      </div>
+    </div>
+    <div class="ticker" aria-label="Neujahrsangebot 2027: 0,89 € statt 1,19 € pro Flasche">
+      <div aria-hidden="true" id="offerBelt"></div>
+    </div>
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a href="#home"><img class="logo" alt="Dreh und Trink" /></a
+        ><button
+          class="navbar-toggler"
+          type="button"
+          aria-label="Menü"
+          aria-expanded="false"
+          aria-controls="nav"
+          id="menu"
+        >
+          ☰
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="nav">
+          <div class="navbar-nav">
+            <a href="#home">Startseite</a><a href="#about">Über uns</a><a href="#sorten">Sorten</a
+            ><a href="#aktion">Aktionen</a><a href="#community">Videowelt</a
+            ><a href="#kontakt">Kontakt</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section id="home" class="hero">
+        <div class="container text-center position-relative">
+          <p class="eyebrow">DAS ORIGINAL AUS ÖSTERREICH · SEIT 1973</p>
+          <h1>85 % Quellwasser.<br />100 % Geschmack.</h1>
+          <div class="stage">
+            <div id="fruit"></div>
+            <div id="flavor" aria-hidden="true"></div>
+            <button id="prev" class="arrow" aria-label="Vorherige Sorte"><span>←</span></button
+            ><img id="heroBottle" alt="Kirsche" /><button
+              id="next"
+              class="arrow"
+              aria-label="Nächste Sorte"
+            >
+              <span>→</span>
+            </button>
+          </div>
+          <div id="dots"></div>
+          <a class="cta" href="#sorten">Sorten entdecken ↗</a>
+          <p aria-live="polite" id="count" class="small mt-3"></p>
+        </div>
+      </section>
+      <section id="about" class="section cream">
+        <div id="fruitBackdrop" aria-hidden="true"></div>
+        <div class="container text-center">
+          <p class="eyebrow">GUTE ZUTATEN. GUTE LAUNE.</p>
+          <h2>Fruchtiger Spaß.<br />Aus der Natur inspiriert.</h2>
+          <p class="intro">
+            Mit österreichischem Gebirgsquellwasser und Fruchtsaft – ein bunter Dreh für deinen Alltag.
+          </p>
+          <div class="row g-3 notes" id="notes"></div>
+        </div>
+      </section>
+      <section id="sorten" class="section">
+        <div class="container-fluid text-center">
+          <p class="eyebrow">FINDE DEINEN FAVORITEN</p>
+          <div class="row">
+            <div class="col-12">
+              <h2 class="big-line">Wähle deine <em>Seite.</em></h2>
+            </div>
+          </div>
+          <p>Sechs Sorten, sechs Farben. Welcher Dreh bist du?</p>
+        </div>
+        <div class="container text-center"><div class="row g-3 mt-4" id="products"></div></div>
+      </section>
+      <section id="aktion" class="section deal">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-7">
+              <p class="eyebrow">NEUJAHRSANGEBOT 2027</p>
+              <h2>3 Kirsche.<br />2 Cola gratis.</h2>
+              <p class="deal-title">Mehr Geschmack zum Jahreswechsel.</p>
+              <p class="deal-copy">
+                Sichere dir unser beliebtestes Duo: Drei fruchtige Flaschen Dreh und Trink Kirsche und
+                direkt dazu zwei erfrischende Flaschen Dreh und Trink Cola Mix als Geschenk.
+              </p>
+              <div id="bundle"></div>
+              <a class="cta" href="#sorten">Sorten entdecken ↗</a>
+            </div>
+            <div class="col-12 col-lg-5">
+              <div class="circle"><img data-bottle="0" alt="Kirsche" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section why">
+        <div class="container">
+          <h2 class="text-center">Warum Dreh und Trink?</h2>
+          <div class="row g-4 reasons">
+            <div class="col-12 reveal">
+              <b>01</b>
+              <h3>85 % Quellwasser</h3>
+              <p>Aus Österreich.</p>
+            </div>
+            <div class="col-12 reveal">
+              <b>02</b>
+              <h3>0 g Salz</h3>
+              <p>Zum Beispiel bei Kirsche.</p>
+            </div>
+            <div class="col-12 reveal">
+              <b>03</b>
+              <h3>Geschmack im Mittelpunkt</h3>
+              <p>Seit 1973.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="community" aria-labelledby="reelTitle">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12 reel-head">
+              <div>
+                <p class="eyebrow">DREH UND TRINK · VIDEOWELT</p>
+                <h2 id="reelTitle" class="big-line">Von uns. <em>Für euch.</em></h2>
+              </div>
+              <div class="reel-tools">
+                <button type="button" id="backClip" aria-label="Vorheriges Video">←</button>
+                <button type="button" id="pauseCommunity">Pause</button>
+                <button type="button" id="nextClip" aria-label="Nächstes Video">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="communityTrack"></div>
+        <a class="reel-more" href="https://linktr.ee/drehundtrink1190" target="_blank" rel="noopener"
+          >Mehr von Dreh und Trink ↗</a
+        >
+      </section>
+    </main>
+    <footer id="kontakt">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img class="logo" alt="Dreh und Trink" />
+            <p>Unabhängiges Schulprojekt. Alle Preise sind Beispiele.</p>
+          </div>
+          <div class="col-md-4 links">
+            <a href="#about">Über uns</a><a href="#sorten">Unsere Produkte</a
+            ><a href="#about">Inhaltsstoffe</a
+            ><a href="https://www.drehundtrink.com/">Kontakt zur Marke</a>
+          </div>
+          <div class="col-md-4">
+            <h3>Bleib auf dem Laufenden.</h3>
+            <form id="newsletter">
+              <label for="email">E-Mail-Adresse</label>
+              <div class="d-flex gap-2">
+                <input id="email" type="email" required placeholder="name@beispiel.de" /><button
+                  aria-label="Anmelden"
+                >
+                  →
+                </button>
+              </div>
+              <p id="message" role="status"></p>
+            </form>
+          </div>
+        </div>
+        <hr />
+        © 2026 · Alle Rechte vorbehalten. Markenbilder: Dreh und Trink.
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

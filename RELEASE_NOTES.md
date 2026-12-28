@@ -25,3 +25,13 @@ HTML, CSS ve JavaScript kullanılarak Dreh und Trink markasının meyve suların
 - Kampanya bölümündeki kırmızı daire ve kirazlı içecek görseli büyütüldü. Şişeye hafif bir hareket verildi.
 - “Warum Dreh und Trink?” bölümüne kavisli bir çizgi eklendi. Sayfa aşağı kaydırıldıkça 01, 02 ve 03 numaralı maddelerin sırayla sağdan ortaya gelmesi sağlandı.
 - Topluluk bölümünde video ve sosyal medya bağlantıları kayan kartlar hâlinde düzenlendi.
+
+## v1.2
+### Video galerisi ve ana sayfa düzenlemeleri
+
+Ana sayfanın alt kısmına beş videodan oluşan bir galeri eklendi.
+
+- Videolar, Reels görünümüne benzer şekilde dikey kartlar hâlinde yan yana yerleştirildi.
+- Videoların sessiz başlaması ve bittiğinde tekrar oynatılması için JavaScript kullanıldı.
+- Menüde ana sayfa için “Startseite”, video bölümü için “Videowelt” ifadeleri kullanıldı.
+- Logo, ürün görselleri, yazı tipi ve Bootstrap dosyası proje klasörüne eklendi. Böylece bu dosyalar doğrudan klasörden yükleniyor.
