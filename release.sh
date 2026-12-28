@@ -3,7 +3,7 @@
 # Yayın: bash release.sh v1.0
 set -euo pipefail
 cd "$(dirname "$0")"
-repo='azragulburan66/Yapay-Zeka-Proje-ilk-prompt'
+repo='azragulburan66/Dreh-und-Trink'
 version=${1:-}
 mode=${2:-}
 fail() { echo "$1" >&2; exit 1; }
