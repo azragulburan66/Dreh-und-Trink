@@ -35,3 +35,16 @@ Ana sayfanın alt kısmına beş videodan oluşan bir galeri eklendi.
 - Videoların sessiz başlaması ve bittiğinde tekrar oynatılması için JavaScript kullanıldı.
 - Menüde ana sayfa için “Startseite”, video bölümü için “Videowelt” ifadeleri kullanıldı.
 - Logo, ürün görselleri, yazı tipi ve Bootstrap dosyası proje klasörüne eklendi. Böylece bu dosyalar doğrudan klasörden yükleniyor.
+
+## v2.0
+### Über uns sayfası
+
+Dreh und Trink’in hikâyesini ve üretim sürecini anlatan Almanca bir sayfa hazırlandı. Ana sayfadaki menüye ve sayfanın altındaki “Über uns” bağlantısına tıklandığında bu sayfanın açılması sağlandı.
+
+- Ana sayfadaki indirim şeridi, menü ve alt bölüm yeni sayfada da kullanıldı.
+- Açılışta büyük başlığın yanına hareketli bir elmalı içecek şişesi eklendi.
+- Marka ve üretim bilgileri fotoğraflarla birlikte iki sütuna yerleştirildi. Geniş ekranlarda sayfa kaydırıldıkça kirazlı içecek şişesi bir sütundan diğerine geçiyor.
+- Altı fotoğraftan oluşan, kaydırma yönüne göre sağa ve sola hareket eden bir galeri hazırlandı.
+- Kirazların şişeye dolmasını gösteren ve tekrar oynatılabilen bir animasyon eklendi.
+- Tanıtım videosuna sayfayı kaydırırken kısa bir önizleme ve videonun tamamını izlemek için oynatma düğmesi eklendi.
+- Sayfanın sonunda dört içecek çeşidine yer verildi. Fareyle ürünlerin üzerine gelindiğinde meyve görselleri ve örnek fiyatlar görünüyor.
