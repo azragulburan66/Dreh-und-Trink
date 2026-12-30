@@ -48,3 +48,12 @@ Dreh und Trink’in hikâyesini ve üretim sürecini anlatan Almanca bir sayfa h
 - Kirazların şişeye dolmasını gösteren ve tekrar oynatılabilen bir animasyon eklendi.
 - Tanıtım videosuna sayfayı kaydırırken kısa bir önizleme ve videonun tamamını izlemek için oynatma düğmesi eklendi.
 - Sayfanın sonunda dört içecek çeşidine yer verildi. Fareyle ürünlerin üzerine gelindiğinde meyve görselleri ve örnek fiyatlar görünüyor.
+
+## v2.1
+### Über uns sayfasındaki düzenlemeler
+
+- Açılış başlığı büyütüldü. Sayfa açıldığında kelimelerin sırayla aşağıdan yukarıya gelmesi sağlandı.
+- Kirazların şişeye dolma animasyonu daha akıcı hale getirildi. Şişenin arkasındaki daire büyütüldü ve soldaki başlığa hareket eklendi.
+- Erdbeere ürünündeki çilek görselinin arka planı kaldırıldı.
+- Ürünlerin üzerindeki “Dreh und Trink” yazısı biraz küçültüldü. Bölüm ekrana geldiğinde kelimelerin sırayla yükselmesi sağlandı.
+- Über uns sayfasının yenilendiğinde en baştan açılması sağlandı.

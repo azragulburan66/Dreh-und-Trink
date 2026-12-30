@@ -4,9 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dreh und Trink – Über uns</title>
+    <script>
+      // Start reloads at the top while preserving back/forward navigation.
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        const previousMode = history.scrollRestoration;
+        history.scrollRestoration = "manual";
+        if (location.hash) {
+          history.replaceState(history.state, "", location.href.split("#")[0]);
+        }
+        window.addEventListener("pageshow", () => {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            history.scrollRestoration = previousMode;
+          });
+        }, { once: true });
+      }
+    </script>
     <link href="assets/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="geschichte.css">
+  <link rel="stylesheet" href="geschichte.css?v=21twist">
   </head>
   <body>
     <div class="ticker" aria-label="Neujahrsangebot 2027: 0,89 € statt 1,19 € pro Flasche">
@@ -43,7 +59,7 @@
     <img class="fruit berries" alt="" src="assets/fruit3.png">
     <div class="headline">
       <p>GUTENSTEIN &nbsp; ✦ &nbsp; SEIT 1973</p>
-      <h1>MEHR ALS<br>EIN GETRÄNK.<br><em>EIN GEFÜHL.</em></h1>
+      <h1><span style="--n:0">MEHR</span> <span style="--n:1">ALS</span><br><span style="--n:2">EIN</span> <span style="--n:3">GETRÄNK.</span><br><em><span style="--n:4">EIN</span> <span style="--n:5">GEFÜHL.</span></em></h1>
       <div class="arrival"><img src="assets/Apfel.png" alt="Dreh und Trink Apfel"></div>
     </div>
     <a class="down" href="#geschichte" aria-label="Weiter zur Geschichte">↓</a>
@@ -78,7 +94,11 @@
 <figure><img src="assets/kind-kirsche.webp" alt="Öffnen einer Kirschflasche"><figcaption>Dreh und Trink <span>✦ &nbsp; 06</span></figcaption></figure>
 </div></div></section>
 <section class="fill container-fluid"><div class="row align-items-center justify-content-center">
-  <div class="col-lg-6"><h2>Das beste<br>Getränk<br><em>aller Zeiten!</em></h2></div>
+  <div class="col-lg-6"><h2 class="slogan" aria-label="Das beste Getränk aller Zeiten!">
+      <span class="best">Das beste<img src="assets/fruit0.png" alt=""></span>
+      <span class="drink-word">Getränk</span>
+      <em>aller Zeiten!<img src="assets/fruit0.png" alt=""></em>
+    </h2></div>
   <div class="col-lg-4"><div class="glass">
     <canvas width="680" height="1180" aria-hidden="true"></canvas>
     <img src="assets/Kirsche.png" alt="Dreh und Trink Kirsche">
@@ -92,7 +112,7 @@
     <button class="play" aria-label="Film mit Ton abspielen"><svg viewBox="0 0 40 40" width="45%"><path fill="currentColor" d="M9 4Q9 0 13 3L36 18Q39 20 36 22L13 37Q9 40 9 36Z"/></svg></button>
   </div>
 </section>
-<section class="flavours container-fluid text-center"><h2>Dreh und Trink</h2><div id="choices" class="row g-3 justify-content-center"></div></section>
+<section class="flavours container-fluid text-center"><h2 class="brand-title" aria-label="Dreh und Trink"><span>Dreh</span> <em>und</em> <span>Trink</span></h2><div id="choices" class="row g-3 justify-content-center"></div></section>
 </main>
     <footer id="kontakt">
       <div class="container">
@@ -125,6 +145,6 @@
         © 2026 · Alle Rechte vorbehalten. Markenbilder: Dreh und Trink.
       </div>
     </footer>
-    <script src="geschichte.js"></script>
+    <script src="geschichte.js?v=21wave"></script>
   </body>
 </html>

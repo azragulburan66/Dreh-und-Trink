@@ -4,7 +4,10 @@ main h1,main h2,main h3,main button,.headline p{font-family:Fredoka,sans-serif;f
 .navbar-nav [aria-current]{background:var(--forest);color:white}
 .apple-intro{position:relative;background:radial-gradient(ellipse at 48% 45%,#f2ffd2,#cbf98d 64%,#a8e76e);text-align:center;isolation:isolate;overflow:hidden}
 .apple-intro .col-12{min-height:max(620px,calc(100svh - 122px));display:grid;place-items:center;padding:70px 0 95px}
-.headline{position:relative;animation:rise .8s both}
+.headline{position:relative}
+.headline h1{white-space:nowrap}
+.headline h1 span{display:inline-block;animation:wordUp .72s cubic-bezier(.19,.88,.25,1) calc(.1s + var(--n)*.115s) both}
+@keyframes wordUp{from{opacity:0;transform:translateY(.68em)}to{opacity:1;transform:translateY(0)}}
 .headline p{letter-spacing:.2em;font-size:clamp(.72rem,1vw,1rem);margin-bottom:2rem}
 .headline h1{font-size:min(10.8vw,16svh,188px);line-height:1.04;letter-spacing:.004em;word-spacing:.045em;text-shadow:0 .04em 0 #ffffff8c;margin:0}
 main em{color:var(--red);font-style:normal}
@@ -35,6 +38,7 @@ main em{color:var(--red);font-style:normal}
 .family img{height:clamp(205px,20vw,340px);object-position:50% 30%;margin-bottom:24px}
 .factory .paper{width:94%;margin:-16% auto 0;position:relative;rotate:-2deg;background:#fad1da}
 .factory .paper:before{content:"";position:absolute;top:-14px;left:36%;width:28%;height:32px;rotate:5deg;background:#ffe981da}
+.paper{overflow-wrap:anywhere;hyphens:auto}
 .album{height:210svh}
 .pin,.cinema{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;align-items:center}
 .strip{display:flex;gap:12px;width:max-content;padding:0 16px;will-change:transform}
@@ -63,7 +67,7 @@ main em{color:var(--red);font-style:normal}
 }
 @media(max-width:760px){
 .apple-intro .col-12{min-height:max(590px,calc(100svh - 116px));padding:75px 0 330px}
-.headline h1{font-size:12.1vw}.headline p{margin-bottom:20px}
+.headline h1{font-size:13.1vw}.headline p{margin-bottom:20px}
 .arrival{height:265px;left:50%;top:100%;transform:translate(-50%,-4%) rotate(13deg);animation:rise .95s}
 .apple{width:34vw;top:-4%;right:-8%}.cherry{width:47vw;bottom:8%}.berry{width:26vw;left:-5%;top:2%}.berries{width:26vw;right:1%;bottom:20%}
 .down{bottom:14px;width:46px;height:46px}
@@ -73,14 +77,14 @@ main em{color:var(--red);font-style:normal}
 .factory{margin:auto}.story .row+.row{justify-content:center}
 }
 
-.paper{overflow-wrap:anywhere;hyphens:auto}
+
 @media(max-width:991px){
   .story .spot.start{overflow:hidden}
   #traveller{animation:bob 3.6s ease-in-out infinite}
 }
 @media(min-width:761px){
-  .arrival{left:102%;height:132%}
-  .headline h1{font-size:min(9.25vw,14svh,178px)}
+  .arrival{left:100%;height:116%}
+  .headline h1{font-size:min(10.6vw,15.8svh,204px)}
 }
 @media(prefers-reduced-motion:reduce){main *{animation:none!important;transition:none!important}}
 .strip{gap:clamp(12px,1.35vw,24px);padding:26px 3vw}
@@ -89,15 +93,18 @@ main em{color:var(--red);font-style:normal}
 .strip figcaption{display:flex;justify-content:space-between;align-items:center;font:700 clamp(20px,2.1vw,36px) Fredoka,sans-serif;padding:14px 6px 2px}
 .strip figcaption span{color:var(--red);font-size:.68em}
 .fill{overflow:hidden;background:radial-gradient(circle at 71% 50%,#ffe2db,#ffb4c4 54%)}
-.fill h2{margin:auto;width:min(100%,570px);font-size:clamp(46px,6.45vw,110px);line-height:1.03;letter-spacing:-.018em}
+.fill h2{margin:auto;width:min(100%,600px);font-size:min(7.55vw,104px);line-height:1.03;letter-spacing:-.018em}
 .fill h2 em{display:block;transform:rotate(-4deg);font-size:.83em;margin-top:.16em;text-shadow:0 .052em #fff7e1}
 .glass{margin:auto;position:relative;width:172px;height:500px;isolation:isolate}
-.glass:before{content:"";position:absolute;z-index:-1;top:25%;left:50%;translate:-50%;width:min(34vw,405px);aspect-ratio:1;background:#fff6db;border-radius:50%}
+.glass:before{content:"";position:absolute;z-index:-1;top:53%;left:50%;translate:-50% -50%;width:min(37vw,450px);aspect-ratio:1;background:#fff6db;border-radius:50%}
 .glass canvas{position:absolute;left:-84px;bottom:0;width:340px;height:590px;visibility:hidden}
 .glass.busy canvas{visibility:visible}
 .glass>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(10px 12px 10px #86082a30)}
 .again{position:absolute;bottom:0;right:-28px;background:var(--red);z-index:2}
-.glass.busy>img,.busy .again{visibility:hidden}
+.glass.busy>img{opacity:var(--reveal,0)}
+.busy .again{visibility:hidden}
+.glass.busy canvas{opacity:calc(1 - var(--reveal,0))}
+.glass canvas{max-width:none;pointer-events:none}
 .flavours .product{border:4px solid white;box-shadow:0 8px 0 #144e3012;transition:translate .4s,box-shadow .4s;border-radius:clamp(24px,3vw,48px)}
 .flavours .product a{position:relative;color:var(--forest);padding:12px 0;text-decoration:none}
 .float-pack{display:block;position:relative;animation:float-pack 4.2s ease-in-out infinite}
@@ -113,8 +120,87 @@ main em{color:var(--red);font-style:normal}
 @keyframes float-pack{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(3deg)}}
 @media(max-width:991px){
 .strip img{height:min(56svh,93vw)}
-.fill h2{font-size:min(12vw,85px)}.glass{margin-top:68px}.glass:before{width:min(83vw,375px)}
+.fill h2{font-size:min(13.8vw,104px)}.glass{margin-top:68px}.glass:before{width:min(89vw,410px)}
 }
-.glass>img{position:relative;left:-12px}
+.glass>img{position:relative}
 @media(max-height:560px){.strip img{height:47svh}.strip figcaption{font-size:18px;padding-top:6px}}
 @media(hover:none){.flavours .price{opacity:1;transform:none}}
+
+
+/* Isolate the fruit inside the About card without altering the shared asset. */
+.flavours .product .accent[src$="fruit4.png"]{
+  width:52%;left:-3%;bottom:11%;filter:none;
+  clip-path:polygon(18.6% 79%,19% 73%,21% 60%,24% 45%,25% 38%,28% 31%,32% 25%,37% 21%,42% 19.8%,46.5% 20%,47% 17.8%,52% 22%,56% 24%,53% 21%,46% 8%,46.5% 7%,53.5% 18.8%,54.5% 14%,56% 10%,58.2% 7%,59.6% 6.6%,57% 12%,56% 17%,56.5% 21%,58.6% 22%,58.9% 15%,60.8% 10%,61.7% 8.7%,61.5% 14%,62.3% 25%,64% 20%,66% 16%,69% 13.5%,72% 13%,73.5% 14%,72.8% 20%,71% 24%,68.5% 27%,65% 29%,69% 32%,73% 32%,79% 30.6%,81.2% 30.8%,78% 33%,75% 36%,72% 36.5%,66% 35%,68% 38.5%,73% 40.5%,81% 42.7%,80.5% 46%,79% 47.8%,77% 47.5%,73% 44%,68.3% 42%,71.4% 49%,73.4% 56%,73.2% 61%,70% 69%,66% 73%,60% 80%,53% 84%,41% 88%,34% 91.4%,29% 92%,24% 90.3%,20% 85%);
+}
+
+@media(min-width:761px){
+  .headline h1{font-size:min(10.1vw,15.4svh,198px);letter-spacing:.026em}
+  .arrival{left:103%;height:min(112%,45vw)}
+}
+/* Cherry slogan */
+.slogan>*{display:block;position:relative;width:max-content;white-space:nowrap;transform-origin:left center}
+.slogan .drink-word{font-size:1.07em;letter-spacing:.025em;line-height:1.06;color:var(--forest);text-shadow:0 .048em #fff6db}
+.drink-word span{display:inline-block;transform-origin:50% 85%}
+.slogan em:after{content:"";position:absolute;left:2%;right:2%;top:99%;height:.26em;border-top:.055em solid #da003f;border-radius:50%;transform-origin:left}
+.slogan img{position:absolute;width:1.03em;height:auto;right:-.35em;top:-.58em;rotate:10deg;filter:drop-shadow(0 4px 3px #81032530);pointer-events:none}
+.slogan em img{left:-.31em;right:auto;top:-.53em;rotate:-18deg;width:.95em}
+.fill h2 em{margin-top:.38em}
+@media(max-width:991px){
+ .slogan>*{margin-inline:auto;transform-origin:center}
+ .fill{padding-top:max(90px,13vw)}
+}
+/* Large wordmark above the four flavours */
+.flavours .brand-title{display:flex;justify-content:center;align-items:baseline;gap:.105em;font-size:12.4vw;letter-spacing:-.045em;line-height:1;margin:0 -4vw 6vw}
+.brand-title em{font-size:.69em;rotate:-7deg;letter-spacing:-.015em}
+.brand-title>*{display:inline-block;white-space:nowrap}
+.brand-title span{ text-shadow:0 .035em #bde493}
+@media(max-width:600px){
+ .flavours .brand-title{flex-direction:column;align-items:center;font-size:29vw;line-height:.85;gap:0;margin-bottom:12vw}
+ .brand-title em{font-size:.47em;z-index:1;text-shadow:0 .045em #fff9ed}
+}
+@media(prefers-reduced-motion:no-preference){
+ .slogan.entered .best,.slogan.entered em{animation:slogan-in .86s cubic-bezier(.2,.78,.24,1) both}
+ .slogan.entered .drink-word span{animation:drink-wave .88s cubic-bezier(.22,.65,.3,1) calc(.17s + var(--i)*.065s) both}
+ .slogan.entered em{animation-delay:.62s}
+ .slogan.entered em:after{animation:draw-curve .65s 1.14s cubic-bezier(.25,.74,.28,1) both}
+ .slogan.entered img{animation:cherry-pop .7s .54s cubic-bezier(.22,1.5,.38,1) both}
+ .slogan.entered em img{animation-delay:1.02s}
+ .brand-title.entered>*{animation:brand-wave 950ms cubic-bezier(.22,.7,.25,1) both}
+ .brand-title.entered em{animation:brand-twist 800ms 180ms cubic-bezier(.2,.78,.28,1) both}
+ .brand-title.entered span:last-child{--tilt:5deg;animation-delay:340ms}
+}
+@keyframes slogan-in{
+ from{opacity:0;translate:-.45em .28em;scale:.91}
+ 72%{opacity:1;translate:.025em -.015em;scale:1.01}
+ to{translate:0 0;scale:1}
+}
+@keyframes drink-wave{
+ 0%{opacity:0;transform:translateY(.48em) rotate(8deg) scale(.82);color:var(--red)}
+ 48%{opacity:1;transform:translateY(-.075em) rotate(-3deg) scale(1.05);color:var(--red)}
+ 78%{transform:translateY(.012em) rotate(1deg) scale(.99);color:var(--forest)}
+ 100%{opacity:1;transform:none;color:var(--forest)}
+}
+@keyframes draw-curve{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cherry-pop{from{scale:0;transform:rotate(-45deg)}to{scale:1;transform:rotate(0)}}
+@keyframes brand-wave{
+ 0%{opacity:0;transform:translateY(.65em) rotate(var(--tilt,-5deg)) scale(.92)}
+ 54%{opacity:1;transform:translateY(-.08em) scale(1.025)}
+ 78%{transform:translateY(.018em) scale(.995)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes brand-twist{
+ 0%{opacity:0;transform:translateY(.4em) rotate(-22deg) scale(.55)}
+ 60%{opacity:1;transform:translateY(-.035em) rotate(6deg) scale(1.09)}
+ 100%{opacity:1;transform:none}
+}
+
+.slogan em img{left:-.15em;top:-.61em}
+.flavours .brand-title{font-size:11.8vw;letter-spacing:-.015em;transform:scaleY(1.12);margin-block:2vw 6vw}
+@media(max-width:991px){
+ .fill .glass{margin-top:115px}
+ .fill .glass canvas{clip-path:inset(6px 0 0)}
+}
+@media(max-width:600px){
+ .flavours .brand-title{font-size:25vw;transform:none;margin-block:5vw 13vw;line-height:.92}
+ .brand-title em{font-size:.55em}
+}
